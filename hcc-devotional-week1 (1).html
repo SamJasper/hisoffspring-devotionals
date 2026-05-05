@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>His Face | Week One | HisOffspring Church</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --hcc-blue: #1a4fd6;
+    --hcc-blue-deep: #0f3aad;
+    --hcc-blue-light: #5b8ff0;
+    --hcc-blue-pale: #dde8ff;
+    --gold: #c8a84b;
+    --gold-light: #f0d98a;
+    --cream: #faf7f0;
+    --ink: #0d1b2a;
+    --ink-soft: #2c3e50;
+    --muted: #6b7a8d;
+    --white: #ffffff;
+    --divider: rgba(26, 79, 214, 0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── HEADER ─────────────────────────────────────── */
+  .site-header {
+    background: var(--ink);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem 2.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .header-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(80px, 18vw, 200px);
+    font-weight: 600;
+    color: rgba(255,255,255,0.025);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: 0.05em;
+    z-index: 1;
+  }
+
+  .church-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 40px;
+    padding: 6px 16px 6px 8px;
+    margin-bottom: 1.8rem;
+  }
+
+  .church-badge svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .church-badge span {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .header-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.7rem;
+  }
+
+  .header-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.6rem, 7vw, 4.5rem);
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 0.5rem;
+  }
+
+  .header-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .header-subtitle {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.08em;
+    margin-bottom: 2rem;
+  }
+
+  .header-verse {
+    background: rgba(255,255,255,0.05);
+    border-left: 2px solid var(--gold);
+    padding: 0.9rem 1.2rem;
+    border-radius: 0 8px 8px 0;
+    max-width: 480px;
+  }
+
+  .header-verse p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.65;
+    margin-bottom: 0.3rem;
+  }
+
+  .header-verse cite {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-style: normal;
+  }
+
+  /* ─── DAY NAVIGATOR ───────────────────────────────── */
+  .day-nav-wrapper {
+    background: var(--white);
+    border-bottom: 1px solid var(--divider);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  }
+
+  .day-nav {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    padding: 0 1rem;
+  }
+
+  .day-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.85rem 0.3rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+    position: relative;
+    text-decoration: none;
+  }
+
+  .day-tab:hover { background: rgba(26, 79, 214, 0.04); }
+
+  .day-tab.active {
+    border-bottom-color: var(--hcc-blue);
+    background: rgba(26, 79, 214, 0.04);
+  }
+
+  .day-tab.locked { cursor: default; opacity: 0.35; }
+
+  .day-tab .tab-abbr {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  .day-tab.active .tab-abbr { color: var(--hcc-blue); }
+
+  .day-tab .tab-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    line-height: 1;
+  }
+
+  .day-tab.active .tab-num { color: var(--hcc-blue); font-weight: 600; }
+
+  .day-tab .tab-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--hcc-blue);
+    margin-top: 4px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .day-tab.active .tab-dot { opacity: 1; }
+
+  .lock-sym { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* ─── PROGRESS ────────────────────────────────────── */
+  .progress-track {
+    height: 2px;
+    background: var(--divider);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--hcc-blue-deep), var(--hcc-blue-light));
+    transition: width 0.5s ease;
+  }
+
+  /* ─── MAIN CONTENT ────────────────────────────────── */
+  .main-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  /* ─── DEVO CARD ───────────────────────────────────── */
+  .devo-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 40px rgba(26,79,214,0.08), 0 1px 3px rgba(0,0,0,0.05);
+    animation: cardFadeIn 0.4s ease both;
+  }
+
+  @keyframes cardFadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .devo-card-header {
+    background: linear-gradient(135deg, var(--hcc-blue-deep) 0%, var(--hcc-blue) 60%, var(--hcc-blue-light) 100%);
+    padding: 2.2rem 2.2rem 1.8rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .devo-card-header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    width: 150px;
+    height: 150px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  .devo-card-header::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: 80px;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 50%;
+  }
+
+  .devo-day-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 0.6rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .devo-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 1.4rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .scripture-pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    position: relative;
+    z-index: 2;
+    max-width: 540px;
+  }
+
+  .scripture-ref {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 0.4rem;
+  }
+
+  .scripture-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.88);
+    line-height: 1.65;
+  }
+
+  /* ─── CARD SECTIONS ───────────────────────────────── */
+  .card-section {
+    padding: 1.6rem 2.2rem;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .card-section:last-child { border-bottom: none; }
+
+  .section-eyebrow {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--hcc-blue);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--divider);
+  }
+
+  .devotional-body {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--ink-soft);
+  }
+
+  .devotional-body p { margin-bottom: 1rem; }
+  .devotional-body p:last-child { margin-bottom: 0; }
+
+  .key-insight {
+    background: var(--hcc-blue-pale);
+    border-left: 3px solid var(--hcc-blue);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.2rem;
+    margin: 1.2rem 0;
+  }
+
+  .key-insight p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--hcc-blue-deep);
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .reflection-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.7;
+    padding: 0.5rem 0;
+  }
+
+  .prayer-text {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--ink-soft);
+    font-style: italic;
+    border-top: 1px solid var(--divider);
+    padding-top: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .declaration-box {
+    background: var(--ink);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .declaration-box p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--gold-light);
+    line-height: 1.6;
+    text-align: center;
+    letter-spacing: 0.02em;
+  }
+
+  /* ─── PRAYER POINTS ───────────────────────────────── */
+  .prayer-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .prayer-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: rgba(26, 79, 214, 0.03);
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+  }
+
+  .prayer-num {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border-radius: 50%;
+    background: var(--hcc-blue);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  .prayer-item-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--hcc-blue-deep);
+    margin-bottom: 3px;
+    text-transform: uppercase;
+  }
+
+  .prayer-item-text {
+    font-size: 13.5px;
+    font-style: italic;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+
+  /* ─── FOOTER ACTIONS ──────────────────────────────── */
+  .card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 2.2rem;
+    background: rgba(26,79,214,0.02);
+    border-top: 1px solid var(--divider);
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    background: var(--white);
+    border: 1px solid var(--divider);
+    border-radius: 8px;
+    color: var(--ink-soft);
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 9px 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-btn:hover { border-color: var(--hcc-blue); color: var(--hcc-blue); }
+  .nav-btn:disabled { opacity: 0.3; cursor: default; pointer-events: none; }
+
+  .share-btn {
+    background: #1aab45;
+    border: none;
+    border-radius: 8px;
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: background 0.2s;
+  }
+
+  .share-btn:hover { background: #158a38; }
+
+  /* ─── SERIES INFO CARD ────────────────────────────── */
+  .series-card {
+    background: var(--ink);
+    border-radius: 14px;
+    padding: 1.8rem 2rem;
+    margin-top: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .series-card::before {
+    content: 'PANIM';
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 90px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.03);
+    pointer-events: none;
+  }
+
+  .series-card-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+
+  .series-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+  }
+
+  .series-card-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.7;
+  }
+
+  .series-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.07);
+    margin: 1.2rem 0;
+  }
+
+  .series-stat-row {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .series-stat { display: flex; flex-direction: column; }
+
+  .series-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .series-stat-label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  /* ─── FOOTER ──────────────────────────────────────── */
+  .site-footer {
+    background: var(--ink);
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+  }
+
+  .footer-logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 0.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .footer-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ─── RESPONSIVE ──────────────────────────────────── */
+  @media (max-width: 600px) {
+    .header-inner { padding: 2rem 1.2rem 1.8rem; }
+    .main-content { padding: 1.5rem 1rem 3rem; }
+    .card-section { padding: 1.3rem 1.3rem; }
+    .devo-card-header { padding: 1.6rem 1.3rem 1.4rem; }
+    .card-actions { padding: 1rem 1.3rem; }
+    .day-nav { padding: 0 0.3rem; }
+    .day-tab .tab-num { font-size: 1.05rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── SITE HEADER ──────────────────────────────────────── -->
+<header class="site-header">
+  <div class="header-bg-text">PANIM</div>
+  <div class="header-inner">
+
+    <div class="church-badge">
+      <span>HisOffspring Church</span>
+    </div>
+
+    <p class="header-eyebrow">May &mdash; The Month of His Face</p>
+    <h1 class="header-title">Week One:<br><em>What Is the Face of God?</em></h1>
+    <p class="header-subtitle">A 7-Day Devotional Series &nbsp;&bull;&nbsp; Psalm 27:8</p>
+
+    <div class="header-verse">
+      <p>"When You said, 'Seek My face,' my heart said to You, 'Your face, Lord, I will seek.'"</p>
+      <cite>Psalm 27:8</cite>
+    </div>
+
+  </div>
+</header>
+
+<!-- ─── PROGRESS ──────────────────────────────────────────── -->
+<div class="progress-track">
+  <div class="progress-fill" id="progressFill" style="width: 14.28%"></div>
+</div>
+
+<!-- ─── DAY NAVIGATOR ────────────────────────────────────── -->
+<nav class="day-nav-wrapper" aria-label="Daily navigation">
+  <div class="day-nav" id="dayNav"></div>
+</nav>
+
+<!-- ─── MAIN ─────────────────────────────────────────────── -->
+<main class="main-content">
+  <div id="devoCard" class="devo-card"></div>
+
+  <div class="series-card">
+    <p class="series-card-label">About This Series</p>
+    <h2 class="series-card-title">May: The Month of His Face</h2>
+    <p class="series-card-desc">This month we are not suspending prayer; we are elevating it. We are not abandoning our needs; we are discovering that behind every need there is a deeper longing, and that deeper longing is for God Himself.</p>
+    <div class="series-divider"></div>
+    <div class="series-stat-row">
+      <div class="series-stat">
+        <span class="series-stat-num">7</span>
+        <span class="series-stat-label">Days</span>
+      </div>
+      <div class="series-stat">
+        <span class="series-stat-num">4</span>
+        <span class="series-stat-label">Prayer Points</span>
+      </div>
+      <div class="series-stat">
+        <span class="series-stat-num">Week 1</span>
+        <span class="series-stat-label">of 4 Weeks</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ─── FOOTER ────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="footer-logo-text">
+    HisOffspring Church
+  </div>
+  <p class="footer-sub">His Face &bull; Week One &bull; May 2025</p>
+</footer>
+
+<script>
+const days = [
+  { abbr: 'Mon', date: 5 },
+  { abbr: 'Tue', date: 6 },
+  { abbr: 'Wed', date: 7 },
+  { abbr: 'Thu', date: 8 },
+  { abbr: 'Fri', date: 9 },
+  { abbr: 'Sat', date: 10 },
+  { abbr: 'Sun', date: 11 }
+];
+
+const devotionals = [
+  {
+    dayLabel: 'Day 1 — Monday, May 5',
+    title: 'The Difference That Changes Everything',
+    ref: 'Psalm 27:8',
+    scripture: '"When You said, \'Seek My face,\' my heart said to You, \'Your face, Lord, I will seek.\'"',
+    theme: 'The Hand vs. The Face',
+    body: [
+      'There is a distinction that must be settled in your heart before anything else this week can make sense, because every truth that follows this month depends entirely on it. It is the difference between the hand of God and the face of God, and the gap between these two things is wider than it might first appear.',
+      'The hand of God is the realm of what He does. Answers to prayer, provisions in seasons of lack, healings of the body and mind, breakthroughs in impossible situations, and supernatural interventions at just the right time. These are genuinely good things, holy things, things you are completely permitted to ask for and to receive with gratitude. God is not offended when you come to Him in need. He is a good Father, and good fathers provide.',
+      'But the face of God is something categorically different. The face of God is the realm of who He is. It is the place where you are no longer approaching Him as a petitioner standing before a throne with a list, but as a child gazing into the face of a Father who loves you beyond all comprehension. Think of it this way: there is a real difference between visiting a wealthy relative because of what they put in your hand on the way out, and sitting with that same relative simply because you cherish their company, their laughter, their wisdom, and their presence. Both visits happen at the same house. But they come from entirely different hearts, and they produce entirely different kinds of people.',
+      'This month, we are not abandoning our needs. We are not being told that asking God for things is wrong or spiritually immature. What we are discovering is that behind every need is a deeper longing, and that deeper longing, the one that none of your answered prayers have ever fully satisfied, is a longing for God Himself. Every hunger points to a Feeder. Every thirst points to a Spring. Every ache for love points to a Love that existed before the concept of love was ever formed in a human heart.',
+      'What we have sometimes mistaken for a craving for things, for comfort, for success, for security, for belonging, is, at its root, a craving for a Person. And May is the month we pursue that Person with undistracted, unashamed intentionality.'
+    ],
+    insight: 'You are not done with God merely as a means to your ends. You are moving toward God as the end Himself — the destination, not just the route.',
+    reflection: 'Honestly assess your prayer life over the past month. Were your prayers primarily requests for the hand of God, or did they include genuine, unhurried pursuit of His face? What would it look like, practically, to shift that balance this week?',
+    prayers: [
+      { title: 'Prayer of Awakening', text: '"Father, awaken in me a deep and urgent hunger for You. Let my soul begin to crave Your presence the way dry ground craves rain. Let me not be satisfied with spiritual activity that leaves me distant from Your face."' },
+      { title: 'Prayer Against Apathy', text: '"Lord, break every dullness, every dryness, every form of spiritual laziness that has settled in me. I refuse to normalise distance from You. Rekindle in me the passion I first knew when I met You."' },
+      { title: 'Prayer for Undivided Desire', text: '"Remove every competing affection from my heart. You know what I have allowed to crowd You out. I surrender those things now. Let nothing satisfy me the way Your presence satisfies me."' },
+      { title: 'Prayer for Sensitivity', text: '"Make my spirit tender and sensitive to Your presence again. Let me begin to notice You in the small moments of my day, not just in the dramatic ones. Train me to live face-first toward You."' }
+    ],
+    declaration: 'My soul thirsts for the living God. I will not be satisfied with answers alone. I am pursuing the One who answers.'
+  },
+  {
+    dayLabel: 'Day 2 — Tuesday, May 6',
+    title: 'The Word That Contains a Universe',
+    ref: 'Exodus 33:14',
+    scripture: '"My Presence will go with you, and I will give you rest."',
+    theme: 'Understanding Panim',
+    body: [
+      'To pursue the face of God, you must first understand what that phrase actually means in the language in which it was originally spoken. In Hebrew, the word for face is panim. It sounds deceptively simple until you begin to pull it apart, because this single word carries layers of meaning that no English translation has ever fully captured.',
+      'The first thing you must know about panim is that it is always plural in Hebrew. The face of God is never expressed in singular form anywhere in the Old Testament. It is always panim, a word that carries plurality within unity, much the way the word "family" contains many persons within one identity, or the way a "nation" holds an entire multitude under one name. Scholars have wrestled for centuries with why God\'s face is expressed this way, and the most honest and satisfying answer is that the face of God is so multidimensional, so inexhaustibly layered and rich, that no singular form could ever contain it. When you encounter the face of God, you are not standing before a flat, one-dimensional surface. You are encountering depth upon depth, glory behind glory, dimension within dimension. Every encounter with Him reveals something you have not seen before, because His personhood is infinite and no single meeting exhausts what He is.',
+      'The second dimension of panim is just as significant: panim also means presence. These two concepts, face and presence, are the exact same word in Hebrew. This is theologically enormous, because it means that in the Hebrew mind, to be in someone\'s presence is to be before their face, and to be before their face is to be fully encountered by them. You cannot stand before the face of God and remain unaffected or unchanged, because to stand there is to be seen completely and loved completely, all at once.',
+      'This is why Moses responded with such fierce urgency in Exodus 33. When God promised that His Presence, His panim, His face, would travel with them, Moses grabbed hold of that promise like a man who knew exactly what it meant. And in verse 15, he drew a firm line: "If Your Presence does not go with us, do not bring us up from here." Not "bring us anyway and we\'ll manage." Not "we\'ll be fine with Your blessings instead." Moses was saying: if Your face is not in this, I am not moving. Everything else, even the Promised Land itself, was meaningless without the Presence of the One who promised it.'
+    ],
+    insight: 'When God said "My Presence will go with you," He was literally saying "My face will travel with you." Wherever you go today, His countenance goes ahead of you, beside you, and behind you.',
+    reflection: 'Moses treated the presence of God as a non-negotiable condition, not a bonus feature. When you make plans and decisions, is the presence of God a prerequisite, or is it something you invite in after the decision is already made?',
+    prayers: [
+      { title: 'Prayer for Revelation', text: '"Father, open the eyes of my heart to see the multidimensional, inexhaustible glory of Your face. Deliver me from the smallness of only knowing one side of who You are. I want all of You."' },
+      { title: 'Prayer for Accompaniment', text: '"Lord, let Your face go with me today — into every task, every conversation, every decision, and every moment I cannot yet see. I do not want to navigate this day without You."' },
+      { title: 'Prayer for Dependence', text: '"Teach me the holy desperation of Moses. Where I have been moving ahead on my own initiative and attaching Your name to it afterward, forgive me. I choose to wait on Your face before I move."' },
+      { title: 'Prayer for Rest', text: '"God, Your panim brings rest, the kind that soothes, settles, and quiets. Where anxiety and striving have replaced peace in me, let the nearness of Your face restore the rest only You can give."' }
+    ],
+    declaration: 'I will not go where God\'s face does not lead. His presence is not an addition to my life; it is the very ground I stand on.'
+  },
+  {
+    dayLabel: 'Day 3 — Wednesday, May 7',
+    title: 'When God Turns His Face Toward You',
+    ref: 'Numbers 6:24-26',
+    scripture: '"The Lord bless you and keep you; the Lord make His face shine upon you, and be gracious to you; the Lord lift up His countenance upon you, and give you peace."',
+    theme: 'The Orientation of Divine Attention',
+    body: [
+      'There is a third dimension of panim that will change the way you receive what is perhaps the most well-known blessing in all of Scripture. Panim also speaks of orientation and intention. When someone turns their face toward you, it is not a passive or incidental thing. It means their full attention, their will, their focus, and their intention are all deliberately directed at you.',
+      'Think of what it feels like to be in a crowded room and have the most important person in that room stop what they are doing, turn away from everyone else, and give you their full, unhurried, undivided attention. In that moment, you are not background noise. You are not one of many. You are the foreground. That is precisely what the priestly blessing in Numbers 6 is saying about the way God relates to you.',
+      'For God to make His face shine upon you means for God to turn His full conscious, loving, active attention toward you. It means He is looking at you specifically, thinking about you particularly, and moving toward you intentionally. The shining of His face is not a vague metaphor for general spiritual warmth or a poetic way of saying "things will go well." It is the language of divine intentionality. God\'s attention has a direction, and that direction is you.',
+      'Notice also what the blessing connects to the shining of His face: grace, and then peace. These are not random add-ons. They are the natural result of being in the gaze of a Father who is for you. When grace meets you, your record stops disqualifying you. When peace settles over you, the war inside you loses its fuel. Both of these come packaged with His face turned toward you.',
+      'This is not a feeling you generate through spiritual effort. It is a theological reality you stand on whether you feel it today or not. God is not passive toward you, not distracted, not spread thin, not looking elsewhere. His face is turned toward you right now, and that is the most stabilising truth you can carry through this day.'
+    ],
+    insight: 'The shining of His face is not emotional weather that fluctuates with your performance. It is the settled, deliberate posture of a Father who has chosen to fix His gaze on His child.',
+    reflection: 'Do you genuinely believe that God\'s full attention is turned toward you right now, not toward someone more deserving, more consistent, or more spiritual? Sit with that question honestly. What changes in how you live if you accept it as permanently true?',
+    prayers: [
+      { title: 'Prayer to Receive His Gaze', text: '"Father, I receive Your gaze today. I believe Your face is turned toward me, not because I have performed well enough to earn it, but because You have chosen, in love, to look my way. I receive it."' },
+      { title: 'Prayer Against Feeling Forgotten', text: '"Lord, wherever I have felt invisible, overlooked, or unworthy of Your attention, let the light of Your face speak louder than every lie. I am not hidden from You. I am held by You."' },
+      { title: 'Prayer for Peace', text: '"Let the lifting of Your countenance over me release the peace that this blessing promises. Quiet the wars inside me. Silence the accusations. Let me rest in the reality that You see me and You are for me."' },
+      { title: 'Prayer to Reflect His Face', text: '"Lord, let me be someone through whom Your face shines toward others today. Use my attention, my words, and my presence to make the people around me feel genuinely seen and cared for."' }
+    ],
+    declaration: 'The face of God is turned toward me today. He sees me, He thinks of me, He is gracious toward me, and He gives me peace.'
+  },
+  {
+    dayLabel: 'Day 4 — Thursday, May 8',
+    title: 'Bread That Belongs Before His Face',
+    ref: 'Exodus 25:30',
+    scripture: '"And you shall set the showbread on the table before Me always."',
+    theme: 'The Table of the Face',
+    body: [
+      'In the holy place of the Tabernacle, positioned just outside the Holy of Holies, stood a table. Twelve loaves of bread were arranged on that table and replaced with fresh loaves every Sabbath without exception. In most English Bible translations, this piece of Tabernacle furniture is called the table of showbread, which is accurate but thin. It captures what was on the table without telling you what the table actually meant.',
+      'In Hebrew, the table has a far more arresting name: it is called the shulchan panim, which means the table of the face, or more precisely, the bread of faces, the bread of the Presence. Not "showbread" as though the loaves were merely on display, but "face-bread," bread that existed in the specific, intentional realm of God\'s gaze.',
+      'The twelve loaves represented the twelve tribes of Israel, meaning the entire people of God were symbolically placed before His face continually. To be in the face-realm of God was to be in the realm of His gaze, and to be in the realm of His gaze was to be perpetually sustained. The people\'s representatives, the bread that bore their identity, were never removed from His sight. And then the priests ate of that bread, meaning the nourishment that sustained the work of ministry came directly from living in the face of God.',
+      'This is a governing principle for every believer, not just for the ordained few: the sustenance of your spiritual life, the stamina for your calling, the energy for everything God has asked you to carry, comes from living in the face of God, not from occasional visits to it. You cannot eat last week\'s bread and expect it to fuel this week\'s journey.',
+      'The bread was not taken to another room and consumed in private. It was eaten in the Presence, before the face, within the realm of God\'s continuous, unbroken gaze. The nourishment was inseparable from the location. You cannot carry the provision of face-proximity into a life of face-distance and expect the results to follow.'
+    ],
+    insight: 'The face of God is not a concept to admire or a destination to visit occasionally. It is a realm you are called to inhabit. Sustenance flows from residence, not from tourism.',
+    reflection: 'Is your spiritual life more like a daily meal taken in His presence, or like an occasional restaurant visit where you eat well once and coast on it? What would it look like to position your entire life, not just your quiet times, before His face?',
+    prayers: [
+      { title: 'Prayer to Remain', text: '"Father, I do not want a visiting relationship with Your presence. I want to live there. Teach me what it practically means to stay before Your face every day, in every kind of season."' },
+      { title: 'Prayer for Spiritual Nourishment', text: '"Lord, where I have been feeding my soul on substitutes — entertainment, noise, distraction, the opinions of others — wean me back to the bread of Your presence. Nothing else truly sustains."' },
+      { title: 'Prayer for Consistency', text: '"Break the cycle of spiritual highs and lows in me. Let my soul be anchored in the steady, unchanging reality of Your gaze, not in the variability of my emotions or my circumstances."' },
+      { title: 'Prayer for Ministers and Leaders', text: '"God, sustain every leader, teacher, and servant in this church from Your face. Let their ministry flow from genuine abiding in Your presence, not from willpower, habit, or the pressure of expectation."' }
+    ],
+    declaration: 'I am positioned before the face of God. I draw my nourishment, my identity, and my strength from living in the realm of His gaze, not from striving outside of it.'
+  },
+  {
+    dayLabel: 'Day 5 — Friday, May 9',
+    title: 'Face to Face: The Highest Register',
+    ref: 'Exodus 33:11',
+    scripture: '"So the Lord spoke to Moses face to face, as a man speaks to his friend."',
+    theme: 'The Intimacy God Offers',
+    body: [
+      'The phrase "face to face" in the original Hebrew is panim el panim. Literally: face meeting face, one panim encountering another panim. This is the highest register of intimacy that Hebrew has language for. It describes two persons who are fully present to each other, fully engaged with each other, with nothing hidden on either side and nothing filtered between them.',
+      'Before you assume this was only available to Moses because of his unique prophetic office, consider who Moses actually was when this began. He was a man who had committed murder in Egypt and buried the evidence. A man who argued with God at the burning bush and asked to be replaced. A man who struggled with fear, self-doubt, and the weight of leading a people who complained at every turn. What Moses had was not a perfect spiritual record. What he had was an unrelenting hunger and a refusal to settle for anything less than the actual Presence of God.',
+      'He kept returning. He kept asking. He kept pressing in past what was comfortable or convenient. He turned the tent of meeting into a place he went to regularly, habitually, without occasion. And God responded to that consistent, persistent hunger with the highest level of access He offers: face to face, panim el panim, as a man speaks to his friend.',
+      'Now consider what the New Testament adds to this picture. Moses encountered the face of God through layers of separation, through the cloud, through the veil, through the distance maintained by the old covenant. But you, through Christ, have been given something Moses only caught a glimpse of. The veil was torn in two when Jesus died. The distance of the old system was permanently collapsed. You have been given the right to stand before the face of the living God with your own face uncovered, nothing between you and Him, with full access, full welcome, and full acceptance.',
+      'The only limiting factor in your access to this level of intimacy is not God\'s willingness. He has already moved, already paid, already opened the way. The only question is whether your hunger is strong enough to make you walk through what has already been opened.'
+    ],
+    insight: 'God spoke face to face with Moses not because Moses was perfect, but because Moses was persistent. Hunger is the single currency that purchases intimacy with God.',
+    reflection: 'You have greater legal access to the face of God than Moses ever had, because the veil has been removed. What is actually stopping you from living in that level of intimacy? Be specific and honest.',
+    prayers: [
+      { title: 'Prayer for Boldness to Draw Near', text: '"Father, I receive the access that the blood of Jesus has purchased for me. I come boldly to Your face, not because my record earns it, but because the cross has made the way and You have swung the door open wide."' },
+      { title: 'Prayer to Remove Barriers', text: '"Lord, identify and dismantle every internal barrier that keeps me at a managed, polite distance from Your presence. I do not want to stand at the door. I want to come in and stay in."' },
+      { title: 'Prayer for Persistent Hunger', text: '"Give me the relentlessness of Moses. Let my hunger for Your face not be extinguished by disappointment, delay, distraction, or the accumulated weight of busy days. Sustain the seeking in me."' },
+      { title: 'Prayer of Gratitude', text: '"Thank You that the veil is permanently torn. Thank You that I do not approach You through layers of distance. I celebrate what the gospel has opened, and I choose to use the access I have been given."' }
+    ],
+    declaration: 'Through Christ, I have face-to-face access to the living God. I will not waste this privilege by living at a distance from what the cross bought for me.'
+  },
+  {
+    dayLabel: 'Day 6 — Saturday, May 10',
+    title: 'Seeking That Never Stops',
+    ref: 'Psalm 105:4 (AMP)',
+    scripture: '"Seek the Lord and His strength; seek His face and presence continually."',
+    theme: 'Tamid: The Perpetual Orientation',
+    body: [
+      'The word translated as "continually" in Psalm 105:4 is the Hebrew word tamid. It means without interruption, always, perpetually, without a break. This is not a rhetorical flourish or a poetic exaggeration. It is a description of what the seeking of God\'s face looks like in the life of a soul that has genuinely tasted it and knows it cannot survive on intermittent doses.',
+      'Think of tamid the way you think of breathing. You do not take a deep breath first thing in the morning and expect it to carry you through the rest of the day. Your body requires a continuous, uninterrupted supply of oxygen, and the moment that supply is cut off, everything else begins to shut down. The seeking of God\'s face works on the same principle. It is not a seasonal activity you return to when life gets hard. It is not a spiritual retreat you attend once a quarter. It is the permanent, baseline orientation of a soul that has discovered that God\'s face is the only source of what it most needs.',
+      'Notice carefully what the Psalmist pairs together: seek His strength, and seek His face and presence. These are not in competition. You are not being asked to choose between power and intimacy. You are being told that both are available, and that you are to pursue both continuously. The important thing to hold is the order of their relationship: when you pursue His face, His strength comes with it. But if you pursue His strength without His face, you will find power without relationship, results without rootedness, and activity without the intimacy that gives it meaning.',
+      'This kind of tamid seeking is also the mechanism of transformation. When the Psalmist says "seek His face continually," he is describing something that does more than just maintain your spiritual health. It changes you. You become, over time, what you consistently gaze upon. A soul that spends years looking at the face of God begins to carry the atmosphere of God. The character of God begins to show up in places you did not consciously work on. This is not behaviour modification; it is transformation by prolonged beholding.',
+      'The seeking that is merely crisis-driven, the frantic turn to God when everything has collapsed, will keep you stable in emergencies. But the tamid seeking, the quiet, daily, unhurried turning of your face toward His face, is what shapes you into someone who no longer needs a crisis to drive them into His presence, because they have never really left it.'
+    ],
+    insight: 'You gradually, irreversibly become what you consistently and deliberately gaze upon. This is why tamid seeking is not merely devotion. It is the most effective form of transformation available to a human being.',
+    reflection: 'What does your actual daily spiritual rhythm look like right now, not the idealised version, but the real one? Is seeking God\'s face woven into the fabric of your ordinary days, or is it something you open and close at scheduled slots?',
+    prayers: [
+      { title: 'Prayer for a Tamid Spirit', text: '"Father, create in me a spirit of continuous seeking. Let my soul be oriented toward Your face the way a sunflower is oriented toward light — naturally, consistently, without being forced."' },
+      { title: 'Prayer Against Compartmentalisation', text: '"Lord, I confess that I have sometimes managed You into a compartment I open at convenient times and close when life gets busy. Invade all of it. Every room. Every season. Every ordinary Tuesday."' },
+      { title: 'Prayer for Transformation Through Beholding', text: '"As I seek Your face without ceasing, transform me into what I behold. Let prolonged, consistent exposure to Your face produce Your patience, Your kindness, Your wisdom, and Your love in me."' },
+      { title: 'Prayer for Our Church Family', text: '"Let HisOffspring Church become a people of tamid seeking. May we be known not primarily for what we produce for You, but for how deeply and consistently we know You."' }
+    ],
+    declaration: 'My seeking is not seasonal, and my attention is not divided. I am oriented toward the face of God continually, and in His face I find everything I could ever need.'
+  },
+  {
+    dayLabel: 'Day 7 — Sunday, May 11',
+    title: 'When Seeking His Face Shifts the Atmosphere',
+    ref: '2 Chronicles 7:14',
+    scripture: '"If My people who are called by My name will humble themselves, and pray and seek My face, and turn from their wicked ways, then I will hear from heaven, and will forgive their sin and heal their land."',
+    theme: 'The Corporate Power of Face-Seeking',
+    body: [
+      'Read this verse slowly and notice something that is easy to rush past. Seeking His face is listed as a distinct, separate action from praying. The verse does not say "pray and by that I mean seek My face." It says "pray and seek My face," listing them as two connected but non-identical actions. This means it is entirely possible to pray without seeking His face. You can pray habitually, structurally, even passionately, and still be engaged in a transaction with God rather than a pursuit of Him.',
+      'Prayer, when it drifts from genuine seeking, can become a polished spiritual habit that produces language without encounter. It can become a method of placing your orders with a divine vending machine. It can become something you do correctly without it costing you anything of yourself. But when the seeking of His face is woven into prayer, when your praying shifts from performance to pursuit, from request to relationship, the entire spiritual atmosphere changes. Something moves that was not moving before.',
+      'Notice also the four conditions God lays out here: humility, prayer, seeking His face, and turning from sin. These four are not independent options you can pick from. They function as a complete posture, and it is that complete posture, not any one part of it alone, that triggers the response: heaven hears, forgiveness flows, and the land is healed. Face-seeking is the third strand in this cord, positioned between the intimacy of prayer and the integrity of repentance.',
+      'Today you are coming into a gathering. And what happens in that gathering is not simply determined by the quality of the worship set, the depth of the message, or the energy in the room. It is determined by what each person carries through the door. A church full of individuals who have been privately seeking the face of God all week creates a fundamentally different corporate atmosphere than a church of people who show up cold and hope to be moved by something. You have been building something all week. Today, you bring it into the room.',
+      'What people pray consistently, they eventually become. And what a church pursues consistently, it eventually carries. A church that seeks the face of God as its defining, non-negotiable orientation does not just receive blessings from God. It begins to carry the atmosphere of God, the fragrance of His presence, and the weight of His glory into every neighbourhood, every family, and every corner of its city. This is what HisOffspring Church is stepping into this month.'
+    ],
+    insight: 'Corporate face-seeking is not simply many individuals seeking God privately while occupying the same building. It is a unified body turning its collective gaze in one direction, and heaven responds to that unified turning in a way it does not respond to scattered individuals.',
+    reflection: 'As you enter the gathering today, are you arriving as a consumer of what others have prepared, or as a contributor to what God wants to do? What shifts when you walk through the door with the deliberate intention: "I am here to seek His face, and I am adding my seeking to the seeking of everyone around me"?',
+    prayers: [
+      { title: 'Prayer of Humility', text: '"Father, I humble myself before Your face today. I come not with a performance to offer or a list to present, but with a posture of surrender, longing, and genuine dependence. You are the point of all of this."' },
+      { title: 'Prayer for the Gathering', text: '"Lord, let the collective face-seeking of everyone who gathers today create an atmosphere where heaven responds unmistakably. Be present in our midst in a way that no amount of production could manufacture."' },
+      { title: 'Prayer for Our City', text: '"God, let the face-seeking of this church release healing into Lagos, into our families, into our nation. Let what happens when Your people seek Your face ripple far beyond the walls of this building."' },
+      { title: 'Prayer of Consecration', text: '"I commit to carrying this pursuit beyond this week and beyond this month. Let the seeking of Your face become the defining, permanent orientation of my life, not just the theme of a season."' }
+    ],
+    declaration: 'I am part of a people who seek the face of God. Our seeking is corporate, consistent, and world-affecting. When we turn our faces toward His face, nothing stays the same.'
+  }
+];
+
+let currentDay = 1;
+const todayIndex = 1; // Tuesday = Day 1 unlocked
+
+function buildNav() {
+  const nav = document.getElementById('dayNav');
+  nav.innerHTML = days.map((d, i) => {
+    const isLocked = i > todayIndex;
+    const isActive = i === currentDay;
+    let cls = 'day-tab';
+    if (isActive) cls += ' active';
+    if (isLocked) cls += ' locked';
+    return `<a class="${cls}" onclick="${!isLocked ? `selectDay(${i});return false;` : 'return false;'}" href="#">
+      <span class="tab-abbr">${d.abbr}</span>
+      ${isLocked
+        ? `<span class="lock-sym">&#128274;</span>`
+        : `<span class="tab-num">${d.date}</span><span class="tab-dot"></span>`
+      }
+    </a>`;
+  }).join('');
+}
+
+function buildCard(i) {
+  const d = devotionals[i];
+  const prayerItems = d.prayers.map((p, idx) => `
+    <li class="prayer-item">
+      <span class="prayer-num">${idx + 1}</span>
+      <div>
+        <div class="prayer-item-title">${p.title}</div>
+        <div class="prayer-item-text">${p.text}</div>
+      </div>
+    </li>`).join('');
+
+  const bodyParagraphs = d.body.map(p => `<p>${p}</p>`).join('');
+
+  document.getElementById('devoCard').innerHTML = `
+    <div class="devo-card-header">
+      <p class="devo-day-label">${d.dayLabel} &nbsp;&bull;&nbsp; ${d.theme}</p>
+      <h2 class="devo-title">${d.title}</h2>
+      <div class="scripture-pill">
+        <p class="scripture-ref">${d.ref}</p>
+        <p class="scripture-body">${d.scripture}</p>
+      </div>
+    </div>
+
+    <div class="card-section">
+      <p class="section-eyebrow">Today's Devotional</p>
+      <div class="devotional-body">${bodyParagraphs}</div>
+      <div class="key-insight"><p>${d.insight}</p></div>
+    </div>
+
+    <div class="card-section">
+      <p class="section-eyebrow">Reflection</p>
+      <p class="reflection-text">${d.reflection}</p>
+    </div>
+
+    <div class="card-section">
+      <p class="section-eyebrow">Prayer Points</p>
+      <ul class="prayer-list">${prayerItems}</ul>
+    </div>
+
+    <div class="card-section">
+      <p class="section-eyebrow">Declaration</p>
+      <div class="declaration-box"><p>${d.declaration}</p></div>
+    </div>
+
+    <div class="card-actions">
+      <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" ${i === 0 ? 'disabled' : ''}>
+        &#8592; Previous
+      </button>
+      <button class="share-btn" id="shareBtn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        Share on WhatsApp
+      </button>
+      <button class="nav-btn" id="nextBtn" onclick="navigate(1)" ${i >= todayIndex ? 'disabled' : ''}>
+        Next &#8594;
+      </button>
+    </div>
+  `;
+
+  document.getElementById('progressFill').style.width = ((i + 1) / 7 * 100) + '%';
+
+  const shareText = encodeURIComponent(
+    `*${d.title}*\n\n_${d.scripture}_ — ${d.ref}\n\n${d.body[0].substring(0, 150)}...\n\n📖 Read today's full devotional — HisOffspring Church\n*His Face | Week One | May 2025*`
+  );
+  document.getElementById('shareBtn').onclick = () => {
+    window.open(`https://wa.me/?text=${shareText}`, '_blank');
+  };
+}
+
+function selectDay(i) {
+  if (i > todayIndex) return;
+  currentDay = i;
+  buildNav();
+  buildCard(i);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function navigate(dir) {
+  const next = currentDay + dir;
+  if (next < 0 || next > todayIndex) return;
+  selectDay(next);
+}
+
+buildNav();
+buildCard(1);
+</script>
+</body>
+</html>
